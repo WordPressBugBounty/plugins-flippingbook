@@ -2,9 +2,9 @@
 Contributors: sergey-chernov
 Tags: flipbook, pdf viewer, embed pdf, catalog, page flip
 Requires at least: 3.2
-Requires PHP: 5.5.0
-Tested up to: 6.9
-Stable tag: 2.1.0
+Requires PHP: 7.0
+Tested up to: 7.1
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,8 @@ Like with all plugins, our plugin is available starting from the Business plan.
 We don’t have a free plan but you can try FlippingBook for free, no credit card required. All features and templates are available to you during the trial, bar Custom Domain. You can check out all our plans and prices [here](https://flippingbook.com/order-online).
 
 == Changelog ==
+= 2.1.1 =
+* Security updates.
 = 2.1.0 =
 * Added support for new shortcode parameters: `transparent`, `hide-logo`, `navigation-color`, and `book-size`.
 = 2.0.2 =

@@ -11,9 +11,9 @@
  * Plugin Name:         FlippingBook
  * Plugin URI:          https://flippingbook.com/wordpress
  * Description:         FlippingBook plugin allows you to easily embed flipbooks made with FlippingBook into your Wordpress posts and pages.
- * Version:             2.1.0
+ * Version:             2.1.1
  * Requires at least:   3.2
- * Requires PHP:        5.5.0
+ * Requires PHP:        7.0
  * Author:              FlippingBook
  * Author URI:          http://flippingbook.com
  * License:             GPL v2 or later
@@ -68,7 +68,6 @@ class Flippingbook {
 			wp_oembed_add_provider( 'https://*.' . $host . '/*', 'https://' . $host . '/__oembed' );
 		}
 
-        add_filter('https_ssl_verify', '__return_false');
 	    add_filter( 'oembed_dataparse', array( $this, 'process_flipingbook_oembed' ), 10, 2 );
 
 		if ( !empty($flippingbook_options) ) {
@@ -519,7 +518,7 @@ class Flippingbook {
 
 		// oembed_ratio -- check format
 		if ( isset( $input['oembed_ratio'] ) && !empty($input['oembed_ratio'])) {
-		    if (!preg_match('/\d+:\d+/', $input['oembed_ratio'])) {
+		    if (!preg_match('/^\d+:\d+$/', $input['oembed_ratio'])) {
 				$input['oembed_ratio'] = get_option( 'flippingbook_options' )['oembed_ratio'];
 				add_settings_error(
 					'flippingbook_messages',
@@ -558,7 +557,7 @@ class Flippingbook {
 			    add_settings_error(
 				    'flippingbook_messages',
 				    'flippingbook_message',
-				    sprintf(__( 'Could not clear the FlippingBook oEmbed postmeta cache. %s', 'flippingbok' ), $wpdb->last_error),
+				    sprintf(__( 'Could not clear the FlippingBook oEmbed postmeta cache. %s', 'flippingbook' ), $wpdb->last_error),
 				    'error'
 			    );
             }
@@ -567,7 +566,7 @@ class Flippingbook {
 				add_settings_error(
 					'flippingbook_messages',
 					'flippingbook_message',
-					sprintf(__( 'Could not clear the FlippingBook oEmbed transient cache. %s', 'flippingbok' ), $wpdb->last_error),
+					sprintf(__( 'Could not clear the FlippingBook oEmbed transient cache. %s', 'flippingbook' ), $wpdb->last_error),
 					'error'
 				);
 			}
@@ -624,7 +623,7 @@ class Flippingbook {
         <input
                 id="<?php echo esc_attr( $args['label_for'] ); ?>"
                 name="flippingbook_options[<?php echo esc_attr( $args['label_for'] ); ?>]"
-                value="<?php echo !empty($options) && !empty($options[ $args['label_for'] ]) ? ($options[ $args['label_for'] ]) : (''); ?>"
+                value="<?php echo esc_attr( !empty($options) && !empty($options[ $args['label_for'] ]) ? $options[ $args['label_for'] ] : '' ); ?>"
                 size="50"
                 type="text">
         <p class="description">
@@ -660,7 +659,7 @@ class Flippingbook {
         <input
                 id="<?php echo esc_attr( $args['label_for'] ); ?>"
                 name="flippingbook_options[<?php echo esc_attr( $args['label_for'] ); ?>]"
-                value="<?php echo !empty($options) && !empty($options[ $args['label_for'] ]) ? ($options[ $args['label_for'] ]) : $this->default_oembed_ratio; ?>"
+                value="<?php echo esc_attr( !empty($options) && !empty($options[ $args['label_for'] ]) ? $options[ $args['label_for'] ] : $this->default_oembed_ratio ); ?>"
                 <?php echo empty($options['responsive_oembed']) ? 'disabled' : ''; ?>
                 size="10"
                 type="text">
@@ -700,7 +699,7 @@ class Flippingbook {
 				<?php
 				settings_fields( 'flippingbook' );
 				do_settings_sections( 'flippingbook' );
-				submit_button( 'Save Settings' );
+				submit_button( __( 'Save Settings', 'flippingbook' ) );
 				?>
             </form>
         </div>
@@ -740,5 +739,3 @@ class Flippingbook {
 }
 
 $flippingbook = new Flippingbook();
-
-?>
